@@ -1,0 +1,178 @@
+/* Basic theme styles for Magic Plast */
+
+:root {
+  --brand: #0d6efd;
+  --brand-dark: #0b5ed7;
+  --bg-soft: #f8f9fa;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: #fff;
+  font-family: 'Tajawal', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  line-height: 1.6;
+  color: #212529;
+}
+
+/* Navbar */
+.navbar { box-shadow: 0 2px 12px rgba(0,0,0,0.05); }
+.navbar-brand { color: var(--brand); font-weight: 800; letter-spacing: -.2px; }
+.nav-link { color: #495057; }
+.nav-link:hover, .nav-link:focus { color: var(--brand); }
+.navbar .form-select#product-select {
+  border: none;
+  background-color: transparent;
+  box-shadow: none;
+  color: #495057;
+  width: auto;
+  padding: .5rem 1.75rem .5rem 2rem;
+  height: auto;
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 400;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4 6l4 4 4-4' stroke='%23495057' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 12px 12px;
+  background-position: left .5rem center;
+  cursor: pointer;
+}
+.navbar .form-select#product-select::-ms-expand { display: none; }
+.navbar .form-select#product-select:hover,
+.navbar .form-select#product-select:focus {
+  color: var(--brand);
+  border: none;
+  box-shadow: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4 6l4 4 4-4' stroke='%230d6efd' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* Hero */
+header {
+  background: linear-gradient(135deg, rgba(13,110,253,0.08), rgba(13,110,253,0.02));
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+/* Product Cards */
+.product-card { border: 1px solid #edf1f5; border-radius: 12px; overflow: hidden; }
+.product-card .card-img-top {
+  width: 100%;
+  height: 240px;
+  object-fit: contain;
+  background: #fff;
+  transition: opacity .6s ease-in-out, transform .35s ease;
+  display: block;
+}
+.product-card .img-stack {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  background: #fff;
+  overflow: hidden;
+}
+.product-card .img-stack img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity .6s ease-in-out;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0);
+  will-change: opacity;
+  pointer-events: none;
+}
+.product-card .img-stack img.pose1 { opacity: 1; }
+.product-card .img-stack img.pose2 { opacity: 0; z-index: 2; }
+.product-card:hover .img-stack img.pose1, .product-card .img-stack:hover img.pose1, .product-card.hovering .img-stack img.pose1 { opacity: 0; }
+.product-card:hover .img-stack img.pose2, .product-card .img-stack:hover img.pose2, .product-card.hovering .img-stack img.pose2 { opacity: 1; }
+.product-card:hover .card-img-top { transform: scale(1.02); }
+.product-card .card-body { padding-top: 1rem; }
+.product-card:hover { transform: translateY(-4px); transition: transform 0.2s ease, box-shadow 0.2s; box-shadow: 0 12px 24px rgba(0,0,0,0.08); }
+
+/* Form controls */
+.product-card .form-label { margin-top: .25rem; font-weight: 500; }
+.product-card .form-select, .product-card .form-control { border-radius: 10px; }
+.form-select:focus, .form-control:focus { border-color: var(--brand); box-shadow: 0 0 0 .2rem rgba(13,110,253,.15); }
+.qty[disabled], .weight[disabled] { cursor: not-allowed; opacity: 0.75; }
+
+/* Availability group */
+.availability-group .btn { margin-inline-end: .25rem; }
+.availability-group .btn-check:checked + .btn-outline-success { background-color: #d1f4e0; border-color: #28a745; color: #198754; }
+.availability-group .btn-check:checked + .btn-outline-danger { background-color: #ffd7d7; border-color: #dc3545; color: #dc3545; }
+
+/* Color swatches */
+.color-swatches .swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid #e9ecef;
+  cursor: pointer;
+  display: inline-block;
+  padding: 0;
+  background-clip: content-box;
+}
+.color-swatches .swatch:hover { border-color: var(--brand); }
+.color-swatches .swatch.active { box-shadow: 0 0 0 2px var(--brand); }
+/* Default colors for the two swatches (adjust as needed) */
+.color-swatches .swatch:nth-child(1) { background-color: #000000; }
+.color-swatches .swatch:nth-child(2) { background-color: #795548; }
+
+/* Buttons */
+.btn-success { background-color: #25d366; border-color: #25d366; }
+.btn-success:hover { background-color: #1fb558; border-color: #1fb558; }
+.btn.rounded-pill { padding-inline: 1.25rem; font-weight: 600; }
+.btn.shadow { box-shadow: 0 10px 20px rgba(0,0,0,0.12)!important; }
+
+/* Footer */
+footer { background: #fafafa; }
+body {
+  font-size: 1rem;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, .display-5 {
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+
+h2.h3, h2 {
+  font-weight: 800;
+  color: #0f2233;
+}
+
+.lead { color: #5b6773; font-size: 1.15rem; }
+
+body .section-title {
+  background: linear-gradient(180deg, #f3f6f9, #eef3f8);
+  border: 1px solid #e3eaf3;
+  padding: 12px 16px;
+  border-radius: 12px;
+  color: #0f2233;
+}
+
+section { scroll-margin-top: 80px; }
+
+.product-card { transition: transform .2s ease, box-shadow .2s ease; }
+.product-card .card-title { font-size: 1rem; font-weight: 700; color: #12263a; }
+.product-card .card-body h5 { line-height: 1.5; }
+.product-card .card-img-top { background: linear-gradient(180deg, #ffffff, #fbfdff); }
+.product-card:hover { box-shadow: 0 16px 32px rgba(15, 34, 51, 0.12); }
+
+.color-swatches .small { color: #66788a !important; }
+
+.list-group .list-group-item {
+  border: 1px solid #edf1f5;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  padding: 12px 16px;
+}
+.list-group .list-group-item a { color: var(--brand); font-weight: 700; text-decoration: none; }
+.list-group .list-group-item a:hover { text-decoration: underline; }
+
+footer { color: #5b6773; border-top: 1px solid #edf1f5; }

@@ -1,0 +1,177 @@
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('.product-card img').forEach((im) => {
+    im.setAttribute('loading', 'lazy');
+    im.setAttribute('decoding', 'async');
+  });
+  const productSelect = document.getElementById('product-select');
+  if (productSelect) {
+    productSelect.addEventListener('change', function () {
+      const v = this.value;
+      if (!v) return;
+      const target = document.querySelector(v);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        location.hash = v;
+      }
+      const nav = document.getElementById('nav');
+      if (nav && nav.classList.contains('show')) {
+        try {
+          const c = bootstrap.Collapse.getOrCreateInstance(nav);
+          c.hide();
+        } catch (e) {
+          nav.classList.remove('show');
+        }
+      }
+    });
+
+    const ids = ['#small', '#medium', '#large'];
+    const elements = ids.map((sel) => document.querySelector(sel)).filter(Boolean);
+    if (elements.length) {
+      const idFromEl = (el) => `#${el.id}`;
+      let lastSet = '';
+      const io = new IntersectionObserver((entries) => {
+        let best = null;
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            if (!best || en.intersectionRatio > best.intersectionRatio) best = en;
+          }
+        });
+        if (best) {
+          const val = idFromEl(best.target);
+          if (val !== lastSet) {
+            productSelect.value = val;
+            lastSet = val;
+          }
+        }
+      }, { threshold: [0.6] });
+      elements.forEach((el) => io.observe(el));
+
+      const initial = ids.find((sel) => {
+        const el = document.querySelector(sel);
+        if (!el) return false;
+        const r = el.getBoundingClientRect();
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        const visible = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
+        const ratio = visible / Math.max(1, r.height);
+        return ratio > 0.6;
+      });
+      if (initial) productSelect.value = initial;
+    }
+  }
+  function applyOwnerMode(enabled) {
+    document.querySelectorAll('.qty').forEach((el) => {
+      el.disabled = !enabled;
+    });
+    const btn = document.getElementById('owner-btn');
+    if (btn) btn.textContent = enabled ? 'إيقاف التعديل' : 'تعديل الكميات';
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  let ownerMode = params.get('owner') === '1' || localStorage.getItem('ownerMode') === '1';
+  applyOwnerMode(ownerMode);
+
+  document.addEventListener('input', function (e) {
+    if (e.target && e.target.classList.contains('qty')) {
+      let v = parseInt(e.target.value || '1', 10) || 1;
+      if (v < 1) v = 1;
+      e.target.value = v;
+    }
+  });
+
+  const ownerBtn = document.getElementById('owner-btn');
+  if (ownerBtn) {
+    ownerBtn.addEventListener('click', function () {
+      ownerMode = !ownerMode;
+      localStorage.setItem('ownerMode', ownerMode ? '1' : '0');
+      applyOwnerMode(ownerMode);
+    });
+  }
+
+  document.querySelectorAll('.product-card').forEach((card) => {
+    const img = card.querySelector('img');
+    if (!img) return;
+
+    let swatches = card.querySelector('.color-swatches');
+    if (!swatches) {
+      swatches = document.createElement('div');
+      swatches.className = 'color-swatches d-flex align-items-center justify-content-center gap-2 mt-2';
+
+      const label = document.createElement('span');
+      label.textContent = 'اللون:';
+      label.className = 'small text-muted';
+      label.style.marginInlineStart = '0.25rem';
+
+      const sw1 = document.createElement('button');
+      sw1.type = 'button';
+      sw1.className = 'swatch';
+      sw1.setAttribute('aria-label', 'أسود');
+      sw1.dataset.src = 'Images/1.png';
+
+      const sw2 = document.createElement('button');
+      sw2.type = 'button';
+      sw2.className = 'swatch';
+      sw2.setAttribute('aria-label', 'بني');
+      sw2.dataset.src = 'Images/2.png';
+
+      const wrapper = document.createElement('div');
+      wrapper.className = 'd-flex align-items-center gap-2';
+      wrapper.appendChild(sw1);
+      wrapper.appendChild(sw2);
+
+      const body = card.querySelector('.card-body');
+      const host = body || card;
+      const row = document.createElement('div');
+      row.className = 'mt-2';
+      row.appendChild(label);
+      row.appendChild(wrapper);
+
+      swatches.appendChild(row);
+      host.appendChild(swatches);
+
+      const m = (img.getAttribute('src') || '').match(/Images\/(1|2)(?:_2)?\.png$/);
+      let color = m ? m[1] : '1';
+
+      function srcFor(c, p) { return `Images/${c}${p === 1 ? '_2' : ''}.png`; }
+
+      let stack = card.querySelector('.img-stack');
+      if (!stack) {
+        stack = document.createElement('div');
+        stack.className = 'img-stack';
+        const pose1 = img;
+        pose1.classList.add('pose1', 'card-img-top');
+        const pose2 = img.cloneNode(true);
+        pose2.classList.add('pose2', 'card-img-top');
+        pose2.setAttribute('loading', 'eager');
+        pose2.setAttribute('decoding', 'async');
+        img.parentNode.insertBefore(stack, img);
+        stack.appendChild(pose1);
+        stack.appendChild(pose2);
+        stack.addEventListener('mouseenter', () => { card.classList.add('hovering'); });
+        stack.addEventListener('mouseleave', () => { card.classList.remove('hovering'); });
+      }
+
+      const pose1Img = stack.querySelector('img.pose1');
+      const pose2Img = stack.querySelector('img.pose2');
+      pose1Img.src = srcFor(color, 0);
+      pose2Img.src = srcFor(color, 1);
+      pose1Img.style.removeProperty('opacity');
+      pose2Img.style.removeProperty('opacity');
+
+      function setActiveColor(c) {
+        [sw1, sw2].forEach((b) => b.classList.toggle('active', b.dataset.src === srcFor(c, 0)));
+      }
+      setActiveColor(color);
+
+      [sw1, sw2].forEach((b) => {
+        b.addEventListener('click', () => {
+          color = b.dataset.src.includes('/2.png') ? '2' : '1';
+          pose1Img.src = srcFor(color, 0);
+          pose2Img.src = srcFor(color, 1);
+          setActiveColor(color);
+          pose1Img.style.removeProperty('opacity');
+          pose2Img.style.removeProperty('opacity');
+        });
+      });
+    }
+  });
+});

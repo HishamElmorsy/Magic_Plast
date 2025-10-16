@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Magic Plast</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d6efd'/%3E%3Ctext x='32' y='42' font-family='Arial, sans-serif' font-size='28' text-anchor='middle' fill='white'%3EMP%3C/text%3E%3C/svg%3E">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+    <style>
+      body { font-family: "Tajawal", sans-serif; }
+      .swatch { width: 20px; height: 20px; border-radius: 50%; border: 1px solid #ccc; background-color: #eee; cursor: pointer; }
+      .swatch.active { outline: 2px solid #198754; }
+      .section-title { background-color: #f8f9fa; padding: 10px; border-radius: 10px; margin-top: 2rem; }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="#">ماجيك بلاست</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="nav">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item d-flex align-items-center">
+              <select id="product-select" class="form-select form-select-sm">
+                <option value="">المنتجات</option>
+                <option value="#small">أقطار صغيرة</option>
+                <option value="#medium">أقطار متوسطة</option>
+                <option value="#large">أقطار كبيرة</option>
+              </select>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="#about">من نحن</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">تواصل</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <header class="py-5 bg-light">
+      <div class="container text-center">
+        <h1 class="display-5 fw-bold">ماجيك بلاست</h1>
+      </div>
+    </header>
+
+    <section id="products" class="py-5">
+      <div class="container">
+        <h2 class="h3 fw-bold mb-4 text-center">المنتجات</h2>
+
+        <!-- القسم الأول -->
+        <div id="small" class="section-title text-center fw-bold">أولاً: مقاسات المواسير بأقطار صغيرة (نصف بوصة داخلي)</div>
+        <div class="row g-4 mt-2">
+          <!-- كل منتج -->
+          <div class="col-12 col-md-4 col-lg-3">
+            <div class="card text-center h-100 product-card shadow-sm">
+              <img src="Images/1.png" class="card-img-top" alt="٤.٤ سم">
+              <div class="card-body">
+                <h5 class="card-title">٤.٤ سم قطر داخلي ١.٣ / خارجي ١.٧ سم (ثقيل)</h5>
+                <p class="text-muted small">(الكاشير - الفورى - الفاكس - التحاليل)</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-4 col-lg-3">
+            <div class="card text-center h-100 product-card shadow-sm">
+              <img src="Images/1.png" class="card-img-top" alt="٥.٦ سم خفيف">
+              <div class="card-body">
+                <h5 class="card-title">٥.٦ سم قطر داخلي ١.٤ / خارجي ١.٦ سم (خفيف)</h5>
+                <p class="text-muted small">(الكاشير - الفورى - الفاكس - التحاليل)</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-4 col-lg-3">
+            <div class="card text-center h-100 product-card shadow-sm">
+              <img src="Images/1.png" class="card-img-top" alt="٥.٦ ثقيل">
+              <div class="card-body">
+                <h5 class="card-title">٥.٦ سم قطر داخلي ١.٤ / خارجي ١.٧ سم (ثقيل)</h5>
+                <p class="text-muted small">(الكاشير - الفورى - الفاكس - التحاليل)</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-4 col-lg-3">
+            <div class="card text-center h-100 product-card shadow-sm">
+              <img src="Images/1.png" class="card-img-top" alt="٥.٧ خفيف">
+              <div class="card-body">
+                <h5 class="card-title">٥.٧ سم قطر داخلي ١.٤ / خارجي ١.٦ سم (خفيف)</h5>
+                <p class="text-muted small">(الكاشير - الفورى - الفاكس - التحاليل)</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-4 col-lg-3">
+            <div class="card text-center h-100 product-card shadow-sm">
+              <img src="Images/1.png" class="card-img-top" alt="٥.٧ ثقيل">
+              <div class="card-body">
+                <h5 class="card-title">٥.٧ سم قطر داخلي ١.٤ / خارجي ١.٧ سم (ثقيل)</h5>
+                <p class="text-muted small">(الكاشير - الفورى - الفاكس - التحاليل)</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-4 col-lg-3">
+            <div class="card text-center h-100 product-card shadow-sm">
+              <img src="Images/1.png" class="card-img-top" alt="٧.٥ خفيف">
+              <div class="card-body">
+                <h5 class="card-title">٧.٥ سم قطر داخلي ١.٤ / خارجي ١.٦ سم (خفيف)</h5>
+                <p class="text-muted small">(الكاشير - الفورى - الفاكس - التحاليل)</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-4 col-lg-3">
+            <div class="card text-center h-100 product-card shadow-sm">
+              <img src="Images/1.png" class="card-img-top" alt="٧.٨ وسط">
+              <div class="card-body">
+                <h5 class="card-title">٧.٨ سم قطر داخلي ١.٤ / خارجي ١.٦٥ سم (وسط)</h5>
+                <p class="text-muted small">(الكاشير - الفورى - الفاكس - التحاليل)</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-4 col-lg-3">
+            <div class="card text-center h-100 product-card shadow-sm">
+              <img src="Images/1.png" class="card-img-top" alt="٧.٩ خفيف">
+              <div class="card-body">
+                <h5 class="card-title">٧.٩ سم قطر داخلي ١.٤ / خارجي ١.٦ سم (خفيف)</h5>
+                <p class="text-muted small">(الكاشير - الفورى - الفاكس - التحاليل)</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-4 col-lg-3">
+            <div class="card text-center h-100 product-card shadow-sm">
+              <img src="Images/1.png" class="card-img-top" alt="٧.٩ ثقيل">
+              <div class="card-body">
+                <h5 class="card-title">٧.٩ سم قطر داخلي ١.٤ / خارجي ١.٧ سم (ثقيل)</h5>
+                <p class="text-muted small">(الكاشير - الفورى - الفاكس - التحاليل)</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-4 col-lg-3">
+            <div class="card text-center h-100 product-card shadow-sm">
+              <img src="Images/1.png" class="card-img-top" alt="١١ سم وسط">
+              <div class="card-body">
+                <h5 class="card-title">١١ سم قطر داخلي ١.٣ / خارجي ١.٦ سم (وسط)</h5>
+                <p class="text-muted small">(الكاشير - الفورى - الفاكس - التحاليل)</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-4 col-lg-3">
+            <div class="card text-center h-100 product-card shadow-sm">
+              <img src="Images/1.png" class="card-img-top" alt="٢١ سم وسط">
+              <div class="card-body">
+                <h5 class="card-title">٢١ سم قطر داخلي ١.٣ / خارجي ١.٦ سم (وسط)</h5>
+                <p class="text-muted small">(الكاشير - الفورى - الفاكس - التحاليل)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- القسم الثاني -->
+        <div id="medium" class="section-title text-center fw-bold">ثانياً: الأقطار المتوسطة (ثلاث أرباع بوصة داخلي)</div>
+        <div class="row g-4 mt-2">
+          <div class="col-12 col-md-4 col-lg-3"><div class="card text-center h-100 product-card shadow-sm"><img src="Images/1.png" class="card-img-top" alt=""><div class="card-body"><h5>٤.٩ سم قطر داخلي ١.٨ / خارجي ٢.١ سم</h5></div></div></div>
+          <div class="col-12 col-md-4 col-lg-3"><div class="card text-center h-100 product-card shadow-sm"><img src="Images/1.png" class="card-img-top" alt=""><div class="card-body"><h5>٥.٧ سم قطر داخلي ١.٨ / خارجي ٢.١ سم</h5></div></div></div>
+          <div class="col-12 col-md-4 col-lg-3"><div class="card text-center h-100 product-card shadow-sm"><img src="Images/1.png" class="card-img-top" alt=""><div class="card-body"><h5>٦.٣ سم قطر داخلي ١.٨ / خارجي ٢.١ سم</h5></div></div></div>
+          <div class="col-12 col-md-4 col-lg-3"><div class="card text-center h-100 product-card shadow-sm"><img src="Images/1.png" class="card-img-top" alt=""><div class="card-body"><h5>٧.٩ سم قطر داخلي ١.٨ / خارجي ٢.١ سم</h5></div></div></div>
+        </div>
+
+        <!-- القسم الثالث -->
+        <div id="large" class="section-title text-center fw-bold">ثالثاً: الأقطار الكبيرة (بوصة داخلي)</div>
+        <div class="row g-4 mt-2">
+          <div class="col-12 col-md-4 col-lg-3"><div class="card text-center h-100 product-card shadow-sm"><img src="Images/1.png" class="card-img-top" alt=""><div class="card-body"><h5>٥.٧ سم قطر داخلي ٢.٧ / خارجي ٣.١ سم</h5></div></div></div>
+          <div class="col-12 col-md-4 col-lg-3"><div class="card text-center h-100 product-card shadow-sm"><img src="Images/1.png" class="card-img-top" alt=""><div class="card-body"><h5>٧.٩ سم قطر داخلي ٢.٧ / خارجي ٣.١ سم</h5></div></div></div>
+        </div>
+
+        <p class="mt-4 text-center small text-muted">
+          ملحوظة: يمكننا تصنيع أي مقاس غير مدرج في منتجاتنا على أن يكون الطلب لكميات كبيرة.<br>
+          برجاء التكرم من العملاء بإعلامنا بالطلبات مسبقًا لضمان توافر المنتج بالكميات المطلوبة.<br>
+          (مع تحيات مؤسسة ماجيك بلاست لخدمة مصانع وشركات الورق)
+        </p>
+      </div>
+    </section>
+
+    <section id="about" class="py-5 bg-light">
+      <div class="container text-center">
+        <h2 class="h3 fw-bold mb-3">من نحن</h2>
+        <p class="lead mt-2">
+          نتشرف بأن نكون أول مصنع فى الشرق الأوسط لصناعة المواسير البلاستيك مثل فورى وكاشير وخلافه لمصانع وشركات الورق بطريقة الحقن فى القالب، ما يضمن جودة الأطراف وثبات المقاسات.<br>
+          خبرة ٣٠ عاما فى المجال فقط.<br>
+          نقبل المرتجعات لثقتنا فى منتجنا.
+        </p>
+        <p class="mb-0">
+          نقدم كور ومواسير بلاستيكية عالية الجودة بمقاسات مختلفة تناسب مصانع الورق والكاشير وأنظمة فوري، مع التزامنا بالدقة والموثوقية.
+        </p>
+      </div>
+    </section>
+
+    <section id="contact" class="py-5">
+      <div class="container text-center">
+        <h2 class="h3 fw-bold mb-3">تواصل معنا</h2>
+        <div class="list-group mx-auto" style="max-width: 400px;">
+          <div class="list-group-item d-flex justify-content-between"><span>الهاتف</span><a href="tel:+201154466588">01154466588</a></div>
+          <div class="list-group-item d-flex justify-content-between"><span>واتساب</span><a href="https://wa.me/201001135947" target="_blank">01001135947</a></div>
+          <div class="list-group-item d-flex justify-content-between"><span>البريد</span><a href="mailto:Walidsamy@hotmail.com">Walidsamy@hotmail.com</a></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="py-3 border-top">
+      <div class="container text-center small">© Magic Plast 2025</div>
+    </footer>
+
+    <a href="https://wa.me/201001135947" target="_blank" class="btn btn-success rounded-pill position-fixed bottom-0 end-0 m-4 shadow">واتساب</a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
