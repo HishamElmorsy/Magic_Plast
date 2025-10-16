@@ -1,63 +1,45 @@
 document.addEventListener('DOMContentLoaded', function () {
+  // Preload all product image poses and colors to avoid first-change delay
+  (function preloadImages() {
+    const sources = [
+      'Images/1.png', 'Images/1_2.png',
+      'Images/2.png', 'Images/2_2.png'
+    ];
+    sources.forEach((src) => { const img = new Image(); img.decoding = 'async'; img.src = src; });
+  })();
+
+  // Force eager loading of visible product images
   document.querySelectorAll('.product-card img').forEach((im) => {
-    im.setAttribute('loading', 'lazy');
+    im.setAttribute('loading', 'eager');
     im.setAttribute('decoding', 'async');
   });
-  const productSelect = document.getElementById('product-select');
-  if (productSelect) {
-    productSelect.addEventListener('change', function () {
-      const v = this.value;
-      if (!v) return;
-      const target = document.querySelector(v);
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        location.hash = v;
-      }
+  // Handle navbar dropdown items for products
+  document.querySelectorAll('#productsDropdown ~ .dropdown-menu .dropdown-item').forEach((item) => {
+    item.addEventListener('click', function (e) {
+      const sel = this.getAttribute('data-target') || this.getAttribute('href');
+      if (!sel || !sel.startsWith('#')) return;
+      const target = document.querySelector(sel);
+      if (!target) return;
+      e.preventDefault();
+      const navEl = document.querySelector('.navbar');
+      const navH = navEl ? navEl.getBoundingClientRect().height : 0;
+      const rect = target.getBoundingClientRect();
+      const absoluteTop = rect.top + window.pageYOffset - Math.max(0, navH + 12);
+      window.scrollTo({ top: absoluteTop, behavior: 'smooth' });
+
+      // Close the dropdown
+      try {
+        const toggle = document.getElementById('productsDropdown');
+        if (toggle) bootstrap.Dropdown.getOrCreateInstance(toggle).hide();
+      } catch (_) {}
+
+      // Close mobile nav if open
       const nav = document.getElementById('nav');
       if (nav && nav.classList.contains('show')) {
-        try {
-          const c = bootstrap.Collapse.getOrCreateInstance(nav);
-          c.hide();
-        } catch (e) {
-          nav.classList.remove('show');
-        }
+        try { bootstrap.Collapse.getOrCreateInstance(nav).hide(); } catch (_) { nav.classList.remove('show'); }
       }
     });
-
-    const ids = ['#small', '#medium', '#large'];
-    const elements = ids.map((sel) => document.querySelector(sel)).filter(Boolean);
-    if (elements.length) {
-      const idFromEl = (el) => `#${el.id}`;
-      let lastSet = '';
-      const io = new IntersectionObserver((entries) => {
-        let best = null;
-        entries.forEach((en) => {
-          if (en.isIntersecting) {
-            if (!best || en.intersectionRatio > best.intersectionRatio) best = en;
-          }
-        });
-        if (best) {
-          const val = idFromEl(best.target);
-          if (val !== lastSet) {
-            productSelect.value = val;
-            lastSet = val;
-          }
-        }
-      }, { threshold: [0.6] });
-      elements.forEach((el) => io.observe(el));
-
-      const initial = ids.find((sel) => {
-        const el = document.querySelector(sel);
-        if (!el) return false;
-        const r = el.getBoundingClientRect();
-        const vh = window.innerHeight || document.documentElement.clientHeight;
-        const visible = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
-        const ratio = visible / Math.max(1, r.height);
-        return ratio > 0.6;
-      });
-      if (initial) productSelect.value = initial;
-    }
-  }
+  });
   function applyOwnerMode(enabled) {
     document.querySelectorAll('.qty').forEach((el) => {
       el.disabled = !enabled;
@@ -129,7 +111,7 @@ document.addEventListener('DOMContentLoaded', function () {
       host.appendChild(swatches);
 
       const m = (img.getAttribute('src') || '').match(/Images\/(1|2)(?:_2)?\.png$/);
-      let color = m ? m[1] : '1';
+      let color = '2';
 
       function srcFor(c, p) { return `Images/${c}${p === 1 ? '_2' : ''}.png`; }
 
@@ -156,6 +138,25 @@ document.addEventListener('DOMContentLoaded', function () {
       pose2Img.src = srcFor(color, 1);
       pose1Img.style.removeProperty('opacity');
       pose2Img.style.removeProperty('opacity');
+
+      const titleEl = card.querySelector('.card-body h5');
+      if (titleEl) {
+        const mnum = titleEl.textContent.match(/[٠-٩\.]+/);
+        if (mnum) {
+          const western = mnum[0].replace(/[٠-٩]/g, (d) => '0123456789'["٠١٢٣٤٥٦٧٨٩".indexOf(d)]);
+          const num = parseFloat(western);
+          if (!isNaN(num)) {
+            const minS = 4, maxS = 21;
+            const clamped = Math.max(minS, Math.min(num, maxS));
+            const t = (clamped - minS) / (maxS - minS);
+            // Wider spread: make small sizes noticeably smaller and big sizes larger
+            let scale = 0.55 + t * 1.05; // 0.55 .. 1.60
+            if (num <= 4.5) scale = Math.min(scale, 0.5); // tiny ones even smaller
+            if (num >= 18) scale += 0.08; // slight boost for the largest sizes
+            stack.style.setProperty('--size-scale', String(scale.toFixed(3)));
+          }
+        }
+      }
 
       function setActiveColor(c) {
         [sw1, sw2].forEach((b) => b.classList.toggle('active', b.dataset.src === srcFor(c, 0)));

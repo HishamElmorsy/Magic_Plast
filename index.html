@@ -24,13 +24,13 @@
         </button>
         <div class="collapse navbar-collapse" id="nav">
           <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-            <li class="nav-item d-flex align-items-center">
-              <select id="product-select" class="form-select form-select-sm">
-                <option value="">المنتجات</option>
-                <option value="#small">أقطار صغيرة</option>
-                <option value="#medium">أقطار متوسطة</option>
-                <option value="#large">أقطار كبيرة</option>
-              </select>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle fw-semibold" href="#" id="productsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">المنتجات</a>
+              <ul class="dropdown-menu" aria-labelledby="productsDropdown">
+                <li><a class="dropdown-item" href="#small" data-target="#small">أقطار صغيرة</a></li>
+                <li><a class="dropdown-item" href="#medium" data-target="#medium">أقطار متوسطة</a></li>
+                <li><a class="dropdown-item" href="#large" data-target="#large">أقطار كبيرة</a></li>
+              </ul>
             </li>
             <li class="nav-item"><a class="nav-link" href="#about">من نحن</a></li>
             <li class="nav-item"><a class="nav-link" href="#contact">تواصل</a></li>
@@ -38,19 +38,15 @@
         </div>
       </div>
     </nav>
-
-    <header class="py-5 bg-light">
-      <div class="container text-center">
-        <h1 class="display-5 fw-bold">ماجيك بلاست</h1>
-      </div>
-    </header>
-
+    
     <section id="products" class="py-5">
       <div class="container">
         <h2 class="h3 fw-bold mb-4 text-center">المنتجات</h2>
 
         <!-- القسم الأول -->
-        <div id="small" class="section-title text-center fw-bold">أولاً: مقاسات المواسير بأقطار صغيرة (نصف بوصة داخلي)</div>
+        <div id="small" class="section-title text-center fw-bold">أولاً: مقاسات المواسير بأقطار صغيرة (نصف بوصة داخلي)
+          <div class="section-sub">(الكاشير - الفورى - الفاكس - التحاليل)</div>
+        </div>
         <div class="row g-4 mt-2">
           <!-- كل منتج -->
           <div class="col-12 col-md-4 col-lg-3">
@@ -58,7 +54,6 @@
               <img src="Images/1.png" class="card-img-top" alt="٤.٤ سم">
               <div class="card-body">
                 <h5 class="card-title">٤.٤ سم قطر داخلي ١.٣ / خارجي ١.٧ سم (ثقيل)</h5>
-                <p class="text-muted small">(الكاشير - الفورى - الفاكس - التحاليل)</p>
               </div>
             </div>
           </div>
@@ -68,7 +63,6 @@
               <img src="Images/1.png" class="card-img-top" alt="٥.٦ سم خفيف">
               <div class="card-body">
                 <h5 class="card-title">٥.٦ سم قطر داخلي ١.٤ / خارجي ١.٦ سم (خفيف)</h5>
-                <p class="text-muted small">(الكاشير - الفورى - الفاكس - التحاليل)</p>
               </div>
             </div>
           </div>
@@ -78,7 +72,6 @@
               <img src="Images/1.png" class="card-img-top" alt="٥.٦ ثقيل">
               <div class="card-body">
                 <h5 class="card-title">٥.٦ سم قطر داخلي ١.٤ / خارجي ١.٧ سم (ثقيل)</h5>
-                <p class="text-muted small">(الكاشير - الفورى - الفاكس - التحاليل)</p>
               </div>
             </div>
           </div>
@@ -88,7 +81,6 @@
               <img src="Images/1.png" class="card-img-top" alt="٥.٧ خفيف">
               <div class="card-body">
                 <h5 class="card-title">٥.٧ سم قطر داخلي ١.٤ / خارجي ١.٦ سم (خفيف)</h5>
-                <p class="text-muted small">(الكاشير - الفورى - الفاكس - التحاليل)</p>
               </div>
             </div>
           </div>
@@ -98,7 +90,6 @@
               <img src="Images/1.png" class="card-img-top" alt="٥.٧ ثقيل">
               <div class="card-body">
                 <h5 class="card-title">٥.٧ سم قطر داخلي ١.٤ / خارجي ١.٧ سم (ثقيل)</h5>
-                <p class="text-muted small">(الكاشير - الفورى - الفاكس - التحاليل)</p>
               </div>
             </div>
           </div>
@@ -108,7 +99,6 @@
               <img src="Images/1.png" class="card-img-top" alt="٧.٥ خفيف">
               <div class="card-body">
                 <h5 class="card-title">٧.٥ سم قطر داخلي ١.٤ / خارجي ١.٦ سم (خفيف)</h5>
-                <p class="text-muted small">(الكاشير - الفورى - الفاكس - التحاليل)</p>
               </div>
             </div>
           </div>
@@ -118,7 +108,6 @@
               <img src="Images/1.png" class="card-img-top" alt="٧.٨ وسط">
               <div class="card-body">
                 <h5 class="card-title">٧.٨ سم قطر داخلي ١.٤ / خارجي ١.٦٥ سم (وسط)</h5>
-                <p class="text-muted small">(الكاشير - الفورى - الفاكس - التحاليل)</p>
               </div>
             </div>
           </div>
@@ -128,7 +117,6 @@
               <img src="Images/1.png" class="card-img-top" alt="٧.٩ خفيف">
               <div class="card-body">
                 <h5 class="card-title">٧.٩ سم قطر داخلي ١.٤ / خارجي ١.٦ سم (خفيف)</h5>
-                <p class="text-muted small">(الكاشير - الفورى - الفاكس - التحاليل)</p>
               </div>
             </div>
           </div>
@@ -138,7 +126,6 @@
               <img src="Images/1.png" class="card-img-top" alt="٧.٩ ثقيل">
               <div class="card-body">
                 <h5 class="card-title">٧.٩ سم قطر داخلي ١.٤ / خارجي ١.٧ سم (ثقيل)</h5>
-                <p class="text-muted small">(الكاشير - الفورى - الفاكس - التحاليل)</p>
               </div>
             </div>
           </div>
@@ -148,7 +135,6 @@
               <img src="Images/1.png" class="card-img-top" alt="١١ سم وسط">
               <div class="card-body">
                 <h5 class="card-title">١١ سم قطر داخلي ١.٣ / خارجي ١.٦ سم (وسط)</h5>
-                <p class="text-muted small">(الكاشير - الفورى - الفاكس - التحاليل)</p>
               </div>
             </div>
           </div>
@@ -158,7 +144,6 @@
               <img src="Images/1.png" class="card-img-top" alt="٢١ سم وسط">
               <div class="card-body">
                 <h5 class="card-title">٢١ سم قطر داخلي ١.٣ / خارجي ١.٦ سم (وسط)</h5>
-                <p class="text-muted small">(الكاشير - الفورى - الفاكس - التحاليل)</p>
               </div>
             </div>
           </div>
